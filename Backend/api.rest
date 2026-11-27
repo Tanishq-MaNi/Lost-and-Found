@@ -1,0 +1,43 @@
+@base = http://localhost:3000/api
+
+### 1. Register a college (copy the code from the response)
+POST {{base}}/auth/register-admin
+Content-Type: application/json
+
+{
+  "collegeName": "Test College",
+  "collegeEmail": "info@test.edu",
+  "collegeAddress": "Delhi",
+  "adminName": "Admin One",
+  "adminEmail": "admin@test.edu",
+  "password": "password123"
+}
+
+### 2. Admin login (copy the token)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "role": "admin", "collegeCode": "COL-XXXXXXXX", "email": "admin@test.edu", "password": "password123" }
+
+### 3. Register a student
+POST {{base}}/auth/register-student
+Content-Type: application/json
+
+{ "collegeCode": "COL-XXXXXXXX", "name": "Aman Sharma", "registrationNumber": "SRM2025001", "department": "CSE", "password": "password123" }
+
+### 4. Student login should say "awaiting verification" (403)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "role": "student", "collegeCode": "COL-XXXXXXXX", "registrationNumber": "SRM2025001", "password": "password123" }
+
+### 5. Admin lists students (copy the student _id)
+GET {{base}}/admin/students
+Authorization: Bearer ADMIN_TOKEN
+
+### 6. Admin verifies the student
+PATCH {{base}}/admin/students/STUDENT_ID/status
+Authorization: Bearer ADMIN_TOKEN
+Content-Type: application/json
+
+{ "status": "verified" }
